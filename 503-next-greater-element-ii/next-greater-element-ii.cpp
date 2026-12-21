@@ -1,17 +1,19 @@
 class Solution {
 public:
     vector<int> nextGreaterElements(vector<int>& nums) {
-        int ind,maxx=INT_MIN;
+        int index,maxx=INT_MIN;
         for(int i=0;i<nums.size();i++){
                 if(nums[i]>=maxx){
                     maxx=nums[i];
-                    ind=i;
+                    index=i;
                 }
         }
-        int n=ind;
+        int n=nums.size();
         stack<int> s;
         s.push(maxx);
-        while(ind>=0){
+        for(int i=0;i<nums.size();i++){ 
+            int ind=(index-i+n)%n;
+        
             if(nums[ind]==maxx){
                 nums[ind]=-1;
                 s.push(maxx);
@@ -26,24 +28,9 @@ public:
          }
          ind--;
 
+        
         }
-        int i=nums.size()-1;
-         while(i>n){
-            if(nums[i]==maxx){
-                nums[i]=-1;
-                s.push(maxx);
-            }
-            else{
-                while(!s.empty() && s.top()<=nums[i]){
-                    s.pop();
-                }
-                int temp=nums[i];
-                nums[i]=s.top();
-                s.push(temp);
-         }
-         i--;
-
-        }
+        
         return nums;
     }
 };
